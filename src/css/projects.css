@@ -1,0 +1,18 @@
+/* ————— PROJECTS HERO ————— */
+.projects-hero {
+    min-height: auto; 
+    max-width: 1250px; 
+    margin: 128px auto; /* Top margin for navbar clearance */
+    padding: 0 24px;
+    display: flex; 
+    flex-direction: column; 
+    align-items: flex-start; 
+}
+
+.projects-hero-content { 
+    display: flex; 
+    flex-direction: column; 
+    gap: 32px; 
+    align-items: flex-start; 
+}
+

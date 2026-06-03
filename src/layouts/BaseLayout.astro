@@ -1,0 +1,35 @@
+---
+import Navbar from "../components/Navbar.astro";
+import Footer from "../components/Footer.astro";
+import "../css/style.css";
+
+const {
+  title = "LYOM.STUDIO | Motion Design for Tech & SaaS Companies",
+  description = "I help Tech and SaaS founders scale their products with high-impact product videos, explanimations, and motion design that turns viewers into loyal customers.",
+  image = "/images/banner-appleglasses.png",
+} = Astro.props;
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={image} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={image} />
+    <link rel="icon" href="/images/LYOMLogo.png" />
+    <script defer src="/js/script.js"></script>
+  </head>
+  <body>
+    <Navbar />
+    <slot />
+    <Footer />
+  </body>
+</html>

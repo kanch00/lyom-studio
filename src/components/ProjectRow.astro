@@ -1,0 +1,30 @@
+---
+import type { CollectionEntry } from "astro:content";
+
+interface Props {
+  project: CollectionEntry<"projects">["data"];
+}
+
+const { project } = Astro.props;
+---
+
+<a class="project-row" href={`/projects/${project.slug}/`}>
+  <div class="project-text-side">
+    <div class="project-meta">
+      <h3 class="project-title">{project.title}</h3>
+      <p class="project-desc">{project.description}</p>
+      <div class="project-tags">
+        {project.tags.map((tag) => <span class="tag">{tag}</span>)}
+      </div>
+    </div>
+    <div class="circle-btn">
+      <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <line x1="5" x2="19" y1="12" y2="12"></line>
+        <polyline points="12 5 19 12 12 19"></polyline>
+      </svg>
+    </div>
+  </div>
+  <div class="project-img-side">
+    <img src={project.thumbnail} alt={project.thumbnailAlt} />
+  </div>
+</a>

@@ -1,0 +1,38 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import ProjectRow from "../../components/ProjectRow.astro";
+import "../../css/projects.css";
+
+const projects = await getCollection("projects");
+---
+
+<BaseLayout
+  title="Case Studies & Work | Motion Design Portfolio | LYOM."
+  description="Explore my high-impact motion design projects and case studies for Tech & SaaS companies."
+>
+  <section class="projects-hero">
+    <div class="projects-hero-content">
+      <h1 class="hero-title">
+        <span class="mask-wrap">
+          <span class="mask-line">
+            Case Studies in
+            <span class="serif-text"> Motion and Performance. </span>
+          </span>
+        </span>
+      </h1>
+      <p class="hero-subtitle">Real results from SaaS and Tech brands. See how we drove conversions and growth.</p>
+    </div>
+  </section>
+  <section class="projects-list-section">
+    <div class="section-header">
+      <span class="section-label">ALL PROJECTS</span>
+      <h2 class="section-big-title">
+        Every project is a <span class="gradient-span">conversion funnel.</span>
+      </h2>
+    </div>
+    <div class="projects-list">
+      {projects.map((project) => <ProjectRow project={project.data} />)}
+    </div>
+  </section>
+</BaseLayout>

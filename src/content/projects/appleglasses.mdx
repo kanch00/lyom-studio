@@ -1,0 +1,103 @@
+---
+title: "Apple Lens"
+slug: "appleglasses"
+description: "Short and fast paced product teaser that builds up hype for the upcoming Apple Lens."
+seoTitle: "Apple Glasses | Product Teaser Case Study | LYOM."
+seoDescription: "Explore this concept case study on developing a high-energy product teaser for the upcoming Apple Glasses."
+thumbnail: "/images/banner-appleglasses.png"
+thumbnailAlt: "Apple Lens Motion Graphics Project"
+tags:
+  - Product Teaser
+  - Tech
+---
+
+import ProjectHero from "../../components/project/ProjectHero.astro";
+import ContentGrid from "../../components/project/ContentGrid.astro";
+import ContentBlock from "../../components/project/ContentBlock.astro";
+import ProcessStepper from "../../components/project/ProcessStepper.astro";
+import NextProject from "../../components/project/NextProject.astro";
+
+<ProjectHero
+  label="Apple (CONCEPT CASE STUDY)"
+  title="Introducing"
+  serifTitle="Apple Lens."
+  subtitle="A short and fast paced product teaser that builds up hype for the upcoming Apple Lens. Exploring AI-driven creation in motion design."
+  role="Motion Designer, AI Video & Prompt Designer"
+  deliverables="Product teaser (20s)"
+  industry="Tech"
+  year="2025"
+  video="/videos/applelensshowcase.mp4"
+/>
+
+<ContentGrid>
+  <ContentBlock
+    label="01. THE CHALLENGE"
+    color="red"
+    title="Exploring AI creation within motion design"
+    image="/images/figure-1-applelens.gif"
+    imageAlt="AI integration within motion design showcase"
+    caption="Figure 1. Adding AI as fuel for videos"
+  >
+    This case study started as a way to dive deeper into AI creation within motion design. I wanted
+    to broaden my scope of AI tools that I can add to my workflow. At the same time, I challenged
+    myself to create a fast, flashy product concept using only typography, movement, and sound based
+    on the "Don't blink" Apple commercial.
+  </ContentBlock>
+
+  <ContentBlock
+    label="02. THE SOLUTION"
+    color="green"
+    title="Combining AI generation with motion design"
+    image="/images/figure-2-applelens.png"
+    imageAlt="AI tools used in the creative process"
+    caption="Figure 2. AI tools that were used in the creative process"
+  >
+    To make this concept, I used a mix of AI tools to generate the visuals for the glasses. I worked
+    with the older Sora model and the newer Gemini Nano Banana model, along with image generators
+    from Google and OpenAI. These AI-generated visuals were then mixed with typography animation and
+    sound design to create a high-energy product teaser.
+  </ContentBlock>
+</ContentGrid>
+
+<ProcessStepper
+  steps={[
+    {
+      title: "01. AI tool research.",
+      text: "I started by researching which AI tools were available and which ones worked best for generating high-quality visuals that could fit a product concept like this.",
+      shortTitle: "AI Research",
+      shortText: "Researching the most suitable AI tools and workflows.",
+    },
+    {
+      title: "02. AI generation.",
+      text: "After that, I used OpenAI and the Gemini Nano Banana model to generate the visuals for the glasses and explore different outcomes.",
+      shortTitle: "AI Generation",
+      shortText: "Generating visual concepts using AI models.",
+    },
+    {
+      title: "03. Typography animation.",
+      text: "Since I wanted to use AI as a tool rather than let it completely take over my creative process, I created the typography animation myself.",
+      shortTitle: "Hand crafted animation",
+      shortText: "Creating the typography animation by hand.",
+    },
+    {
+      title: "04. Combining visuals",
+      text: "Once the typography animation and AI-generated visuals were ready, I brought everything together and fine-tuned the pacing and transitions.",
+      shortTitle: "Combining",
+      shortText: "Combining AI and hand crafted assets into one video.",
+    },
+    {
+      title: "05. Sound design.",
+      text: "To finish it off, I added music and sound design to bring the video to life and really make it feel impactful.",
+      shortTitle: "Sound design",
+      shortText: "Enhancing the animation with music and sound effects.",
+    },
+  ]}
+/>
+
+<NextProject
+  title="Rijksuniversiteit"
+  subtitle="Healthcare explanimation"
+  href="/projects/rijksuniversiteit/"
+  image="/images/nextproject-rijksuniversiteit.jpg"
+  imageAlt="Rijksuniversiteit Project Next Visual"
+/>

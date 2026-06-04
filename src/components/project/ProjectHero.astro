@@ -1,0 +1,49 @@
+---
+interface Props {
+  label: string;
+  title: string;
+  serifTitle: string;
+  subtitle: string;
+  role: string;
+  deliverables: string;
+  industry: string;
+  year: string;
+  video: string;
+}
+
+const { label, title, serifTitle, subtitle, role, deliverables, industry, year, video } = Astro.props;
+---
+
+<section class="project-hero">
+  <div class="project-header-meta">
+    <span class="section-label">{label}</span>
+    <h1 class="hero-title">
+      <span class="mask-wrap">
+        <span class="mask-line">
+          {title}
+          <span class="serif-text">{serifTitle}</span>
+        </span>
+      </span>
+    </h1>
+    <p class="hero-subtitle">{subtitle}</p>
+  </div>
+  <div class="project-meta-grid">
+    <div class="meta-item">
+      <span class="meta-label">ROLE</span>
+      <p class="meta-value">{role}</p>
+    </div>
+    <div class="meta-item">
+      <span class="meta-label">DELIVERABLES</span>
+      <p class="meta-value">{deliverables}</p>
+    </div>
+    <div class="meta-item">
+      <span class="meta-label">INDUSTRY</span>
+      <p class="meta-value">{industry}</p>
+    </div>
+    <div class="meta-item">
+      <span class="meta-label">YEAR</span>
+      <p class="meta-value">{year}</p>
+    </div>
+  </div>
+  <video class="videoshowcase" controls controlslist="nodownload" disablepictureinpicture oncontextmenu="return false;" src={video}></video>
+</section>

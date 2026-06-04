@@ -1,0 +1,59 @@
+---
+interface Step {
+  title: string;
+  text: string;
+  shortTitle: string;
+  shortText: string;
+}
+
+interface Props {
+  label?: string;
+  title?: string;
+  gradientTitle?: string;
+  steps: Step[];
+}
+
+const { label = "STEP BY STEP", title = "The", gradientTitle = "Process", steps } = Astro.props;
+---
+
+<section class="project-section interactive-process-section" id="processSection">
+  <div class="section-header">
+    <span class="section-label">{label}</span>
+    <h2 class="section-big-title">
+      {title}
+      <span class="gradient-span">{gradientTitle}</span>
+    </h2>
+  </div>
+  <div class="process-content-grid">
+    <div class="process-text-block" id="processTextBlock">
+      {
+        steps.map((step, index) => (
+          <div class:list={["step-content", { active: index === 0 }]} data-step={String(index + 1)}>
+            <p>
+              <strong>{step.title}</strong> {step.text}
+            </p>
+          </div>
+        ))
+      }
+    </div>
+    <div class="process-steppers">
+      <div class="stepper-numbers">
+        {
+          steps.map((_, index) => (
+            <a class:list={["stepper-item", { active: index === 0 }]} data-step={String(index + 1)} href="#processSection">
+              <span class="number-circle">{index + 1}</span>
+            </a>
+          ))
+        }
+      </div>
+      {
+        steps.map((step, index) => (
+          <div class:list={["stepper-description", { active: index === 0 }]} data-step={String(index + 1)}>
+            <span class="step-meta-label">{step.shortTitle}</span>
+            <p>{step.shortText}</p>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>

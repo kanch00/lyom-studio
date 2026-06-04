@@ -1,3 +1,16 @@
+---
+import type { CollectionEntry } from "astro:content";
+import ProjectRow from "./ProjectRow.astro";
+
+interface Props {
+  projects: CollectionEntry<"projects">["data"][];
+  limit?: number;
+}
+
+const { projects, limit = 3 } = Astro.props;
+const featuredProjects = projects.slice(0, limit);
+---
+
 <section class="projects-list-section">
   <div class="section-header">
     <span class="section-label">SELECTED WORK</span>
@@ -7,68 +20,6 @@
     </h2>
   </div>
   <div class="projects-list">
-    <a class="project-row" href="html/openaitimeline.html">
-      <div class="project-text-side">
-        <div class="project-meta">
-          <h3 class="project-title">OpenAI Timeline Feature</h3>
-          <p class="project-desc">Designed and animated a concept product feature launch video for OpenAI</p>
-          <div class="project-tags">
-            <span class="tag">Product Feature Showcase</span>
-            <span class="tag">Tech</span>
-          </div>
-        </div>
-        <div class="circle-btn">
-          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <line x1="5" x2="19" y1="12" y2="12"></line>
-            <polyline points="12 5 19 12 12 19"></polyline>
-          </svg>
-        </div>
-      </div>
-      <div class="project-img-side">
-        <img alt="OpenAI Timeline Feature Showcase by Lyon Liu" src="/images/banner-openaitimelinefeature.png" />
-      </div>
-    </a>
-    <a class="project-row" href="html/appleglasses.html">
-      <div class="project-text-side">
-        <div class="project-meta">
-          <h3 class="project-title">Apple Lens</h3>
-          <p class="project-desc">Short and fast paced product teaser that builds up hype for the upcoming Apple Lens</p>
-          <div class="project-tags">
-            <span class="tag">Product Teaser</span>
-            <span class="tag">Tech</span>
-          </div>
-        </div>
-        <div class="circle-btn">
-          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <line x1="5" x2="19" y1="12" y2="12"></line>
-            <polyline points="12 5 19 12 12 19"></polyline>
-          </svg>
-        </div>
-      </div>
-      <div class="project-img-side">
-        <img alt="Apple Lens Product Teaser Case Study" src="/images/banner-appleglasses.png" />
-      </div>
-    </a>
-    <a class="project-row" href="html/rijksuniveriteit.html">
-      <div class="project-text-side">
-        <div class="project-meta">
-          <h3 class="project-title">Rijksuniversiteit</h3>
-          <p class="project-desc">An animated series explaining complex academic guidelines to new students in an engaging way.</p>
-          <div class="project-tags">
-            <span class="tag">Explanimation</span>
-            <span class="tag">Illustration</span>
-          </div>
-        </div>
-        <div class="circle-btn">
-          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <line x1="5" x2="19" y1="12" y2="12"></line>
-            <polyline points="12 5 19 12 12 19"></polyline>
-          </svg>
-        </div>
-      </div>
-      <div class="project-img-side">
-        <img alt="Rijksuniversiteit Explanimation Project by LYOM.STUDIO" src="/images/banner-rijksuniversiteit.png" />
-      </div>
-    </a>
+    {featuredProjects.map((project) => <ProjectRow project={project} />)}
   </div>
 </section>
